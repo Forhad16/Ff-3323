@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #080D1A;
+  --bg-secondary: #0D1526;
+  --bg-tertiary: #111D35;
+  --neon-cyan: #00E5FF;
+  --neon-blue: #2979FF;
+  --neon-green: #00E676;
+  --neon-red: #FF1744;
+  --neon-orange: #FF6D00;
+  --text-primary: #F0F4FF;
+  --text-secondary: #7B8DB0;
+  --border: #1A2744;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--neon-cyan); }
+
+/* Neon glow effects */
+.glow-cyan { box-shadow: 0 0 20px rgba(0, 229, 255, 0.3); }
+.glow-green { box-shadow: 0 0 20px rgba(0, 230, 118, 0.3); }
+.glow-red { box-shadow: 0 0 20px rgba(255, 23, 68, 0.3); }
+.text-glow { text-shadow: 0 0 12px rgba(0, 229, 255, 0.6); }
+
+/* Pulse animation for connection */
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.5); }
+  70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(0, 229, 255, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 229, 255, 0); }
+}
+
+@keyframes pulse-green {
+  0% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.5); }
+  70% { box-shadow: 0 0 0 16px rgba(0, 230, 118, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0); }
+}
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pulse-ring { animation: pulse-ring 2s ease-out infinite; }
+.pulse-green { animation: pulse-green 2s ease-out infinite; }
+.dot-pulse { animation: dot-pulse 1.5s ease-in-out infinite; }
+.fade-in { animation: fadeIn 0.3s ease-out; }
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
